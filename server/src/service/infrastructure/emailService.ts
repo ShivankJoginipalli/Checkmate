@@ -151,10 +151,11 @@ export class EmailService implements IEmailService {
 		try {
 			await this.transporter.verify();
 		} catch (error: unknown) {
-			this.logger.warn({
-				message: "Email transporter verification failed",
+			this.logger.error({
+				message: `Email transporter verification failed: ${error instanceof Error ? error.message : String(error)}`,
 				service: SERVICE_NAME,
 				method: "verifyTransporter",
+				details: JSON.stringify({ host: emailConfig.host, port: emailConfig.port, secure: emailConfig.secure, user: emailConfig.auth?.user }),
 				stack: error instanceof Error ? error.stack : undefined,
 			});
 			return false;
